@@ -1,0 +1,148 @@
+{
+  "version": "1.0",
+  "building": {
+    "name": "Central Shopping Mall",
+    "building_type": "mall",
+    "address": "123 Main Street, Downtown",
+    "latitude": 40.7128,
+    "longitude": -74.0060,
+    "total_floors": 2,
+    "metadata": {
+      "opening_hours": "10:00-22:00",
+      "parking_spaces": 500,
+      "wheelchair_accessible": true
+    }
+  },
+  "floors": [
+    {
+      "floor_number": 0,
+      "floor_name": "Ground Floor",
+      "floor_plan_width": 100.0,
+      "floor_plan_height": 80.0,
+      "transform_matrix": [0.05, 0, 0, 0.05, 0, 0],
+      "height_from_ground": 0.0,
+      "ceiling_height": 4.0,
+      "has_elevator": true,
+      "has_stairs": true,
+      "has_escalator": true,
+      "is_accessible": true
+    },
+    {
+      "floor_number": 1,
+      "floor_name": "First Floor",
+      "floor_plan_width": 100.0,
+      "floor_plan_height": 80.0,
+      "transform_matrix": [0.05, 0, 0, 0.05, 0, 0],
+      "height_from_ground": 5.0,
+      "ceiling_height": 3.5,
+      "has_elevator": true,
+      "has_stairs": true,
+      "has_escalator": true,
+      "is_accessible": true
+    }
+  ],
+  "poi_categories": [
+    {"name": "Restroom", "icon": "wc", "color": "#2196F3"},
+    {"name": "Restaurant", "icon": "restaurant", "color": "#FF5722"},
+    {"name": "Shop", "icon": "store", "color": "#4CAF50"},
+    {"name": "Information", "icon": "info", "color": "#FFC107"},
+    {"name": "Exit", "icon": "exit_to_app", "color": "#9E9E9E"},
+    {"name": "Elevator", "icon": "elevator", "color": "#673AB7"}
+  ],
+  "pois": [
+    {
+      "name": "Main Entrance",
+      "category": "Exit",
+      "floor_number": 0,
+      "x": 10.0,
+      "y": 40.0,
+      "is_accessible": true,
+      "tags": ["entrance", "main"]
+    },
+    {
+      "name": "Apple Store",
+      "category": "Shop",
+      "floor_number": 0,
+      "x": 30.0,
+      "y": 20.0,
+      "description": "Electronics and accessories",
+      "is_accessible": true,
+      "tags": ["electronics", "phones"]
+    },
+    {
+      "name": "Starbucks",
+      "category": "Restaurant",
+      "floor_number": 0,
+      "x": 50.0,
+      "y": 30.0,
+      "description": "Coffee shop",
+      "is_accessible": true,
+      "tags": ["coffee", "food"]
+    },
+    {
+      "name": "Women's Restroom",
+      "category": "Restroom",
+      "floor_number": 0,
+      "x": 70.0,
+      "y": 40.0,
+      "is_accessible": true,
+      "tags": ["facilities"]
+    },
+    {
+      "name": "Information Desk",
+      "category": "Information",
+      "floor_number": 0,
+      "x": 50.0,
+      "y": 40.0,
+      "is_accessible": true,
+      "tags": ["help", "info"]
+    }
+  ],
+  "navigation": {
+    "nodes": [
+      {"id": 1, "floor_number": 0, "x": 10.0, "y": 40.0, "type": "entrance"},
+      {"id": 2, "floor_number": 0, "x": 30.0, "y": 40.0, "type": "junction"},
+      {"id": 3, "floor_number": 0, "x": 30.0, "y": 20.0, "type": "poi"},
+      {"id": 4, "floor_number": 0, "x": 50.0, "y": 40.0, "type": "junction"},
+      {"id": 5, "floor_number": 0, "x": 50.0, "y": 30.0, "type": "poi"},
+      {"id": 6, "floor_number": 0, "x": 70.0, "y": 40.0, "type": "poi"}
+    ],
+    "edges": [
+      {"from": 1, "to": 2, "distance": 20.0, "type": "corridor"},
+      {"from": 2, "to": 3, "distance": 20.0, "type": "corridor"},
+      {"from": 2, "to": 4, "distance": 20.0, "type": "corridor"},
+      {"from": 4, "to": 5, "distance": 10.0, "type": "corridor"},
+      {"from": 4, "to": 6, "distance": 20.0, "type": "corridor"}
+    ]
+  },
+  "beacons": [
+    {
+      "beacon_id": "BLE-001",
+      "type": "ble",
+      "floor_number": 0,
+      "x": 20.0,
+      "y": 40.0,
+      "z": 2.5,
+      "ble_major": 1,
+      "ble_minor": 100
+    },
+    {
+      "beacon_id": "BLE-002",
+      "type": "ble",
+      "floor_number": 0,
+      "x": 60.0,
+      "y": 40.0,
+      "z": 2.5,
+      "ble_major": 1,
+      "ble_minor": 101
+    },
+    {
+      "beacon_id": "QR-ENTRANCE",
+      "type": "qr_code",
+      "floor_number": 0,
+      "x": 10.0,
+      "y": 40.0,
+      "z": 1.5
+    }
+  ]
+}
